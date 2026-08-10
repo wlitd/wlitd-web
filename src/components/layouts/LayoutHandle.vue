@@ -16,7 +16,7 @@ const { currentLayout } = storeToRefs(useLayoutStore())
 
 // 3. 计算当前应该显示哪个布局组件
 const currentLayoutComponent = computed<Component>(() => {
-  const layoutName = route.meta.layout || currentLayout.value
+  const layoutName = route.meta.layout as LayoutName || currentLayout.value
   return layoutMap[layoutName] || Default
 })
 </script>
