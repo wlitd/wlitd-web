@@ -7,11 +7,7 @@
     <div class="flex justify-end items-center">
       <NDivider vertical />
       <div class="flex gap-4 items-center">
-        <GitHubIcon />
-        <ThemeIcon />
-        <LayoutSettingIcon />
-        <ColorPicker />
-        <LocalePicker />
+        <UserDropdown />
       </div>
     </div>
   </NLayoutHeader>

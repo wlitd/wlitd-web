@@ -32,12 +32,7 @@ const { menuOpts } = useMenuOpts()
       <div class="flex justify-end items-center shrink-0">
         <NDivider vertical />
         <div class="flex gap-4 items-center">
-          <GitHubIcon />
-          <ThemeIcon />
-          <LayoutSettingIcon />
-          <ColorPicker />
-          <LocalePicker />
-          <SimpleUserDropdown />
+          <UserDropdown />
         </div>
       </div>
     </div>
