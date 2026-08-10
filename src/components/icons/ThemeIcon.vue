@@ -45,7 +45,7 @@ function onToggleTheme(e: MouseEvent) {
 
 <template>
   <div
-    :style="{ color: themeVars.textColorBase }" class="size-5 cursor-pointer"
+    :style="{ color: themeVars.textColorBase }" class="size-4 cursor-pointer"
     :class="isDark ? 'i-line-md:sunny-outline-to-moon-alt-loop-transition' : 'i-line-md:sunny-outline-loop'"
     @click="onToggleTheme"
   />

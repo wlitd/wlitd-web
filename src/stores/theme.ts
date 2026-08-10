@@ -36,10 +36,11 @@ const generateDynamicThemeOverride = (primaryColor: string): GlobalThemeOverride
   const tc = new TinyColor(primaryColor)
   if (!tc.isValid) {
     console.warn(`Invalid color: ${primaryColor}, fallback to default`)
-    return {}
+    return BASE_THEME_OVERRIDES
   }
 
   return {
+    ...BASE_THEME_OVERRIDES,
     common: {
       ...BASE_THEME_OVERRIDES.common,
       primaryColor: tc.toHexString(),

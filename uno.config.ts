@@ -16,8 +16,6 @@ export default defineConfig({
   ],
   // 当动态导入icon时，使用动态class会导致图标显示异常。解决方案是直接将icon添加至safelist中
   safelist: [
-    'i-flag:cn-4x3',
-    'i-flag:us-4x3',
     'i-icon-park-outline:home',
     'i-icon-park-outline:components',
     'i-icon-park-outline:system',
