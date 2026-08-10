@@ -13,14 +13,10 @@ export type LocaleKey = 'zh' | 'en'
 interface LocaleInfo {
   /** 语言环境键名 */
   key: LocaleKey
-  /** 显示名称 */
-  name: string
   /** Naive UI 语言环境 */
   nLocale: NLocale
   /** Naive UI 日期语言环境 */
   nDateLocale: NDateLocale
-  /** 语言图标 */
-  icon: string
 }
 
 /**
@@ -29,17 +25,13 @@ interface LocaleInfo {
 export const localeMap: LocaleInfo[] = [
   {
     key: 'zh',
-    name: '简体中文',
     nLocale: zhCN,
-    nDateLocale: dateZhCN,
-    icon: 'i-flag:cn-4x3'
+    nDateLocale: dateZhCN
   },
   {
     key: 'en',
-    name: 'English',
     nLocale: enUS,
-    nDateLocale: dateEnUS,
-    icon: 'i-flag:us-4x3'
+    nDateLocale: dateEnUS
   }
 ]
 
