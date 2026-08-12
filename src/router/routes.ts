@@ -210,6 +210,18 @@ export const routes: RouteRecordRaw[] = [
                     en: 'Float Select'
                   }
                 }
+              },
+              {
+                name: 'AsyncUpload',
+                path: 'asyncUpload',
+                component: () => import('@/pages/components/input/asyncUploadDemo.vue'),
+                meta: {
+                  titleKey: 'asyncUpload',
+                  i18n: {
+                    zh: '异步上传',
+                    en: 'Async Upload'
+                  }
+                }
               }
             ]
           }
