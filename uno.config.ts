@@ -10,7 +10,8 @@ export default defineConfig({
         mdi: () => import('@iconify-json/mdi/icons.json').then(i => i.default),
         'icon-park-outline': () => import('@iconify-json/icon-park-outline/icons.json').then(i => i.default),
         lucide: () => import('@iconify-json/lucide/icons.json').then(i => i.default),
-        'streamline-ultimate': () => import('@iconify-json/streamline-ultimate/icons.json').then(i => i.default)
+        'streamline-ultimate': () => import('@iconify-json/streamline-ultimate/icons.json').then(i => i.default),
+        'vscode-icons': () => import('@iconify-json/vscode-icons/icons.json').then(i => i.default)
       }
     })
   ],
