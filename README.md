@@ -158,6 +158,46 @@ Theme colors are applied through Naive UI's theme override system.
 
 This project includes a collection of custom UI components built on top of Naive UI.
 
+### AsyncUpload
+
+An async chunked file upload component with drag-and-drop support, breakpoint resume, and instant upload via MD5 deduplication.
+
+**Features:**
+- Drag-and-drop file upload zone with file type / size validation
+- Chunked upload with configurable concurrency and per-chunk retry
+- Breakpoint resume — only re-uploads failed or pending chunks
+- Instant upload (deduplication) when the server already holds the file
+- Pause / resume / retry per file
+- Floating upload list panel with file-type icons (vscode-icons)
+- Bottom-aligned loading bar on each list item
+- Custom `beforeRemove` hook for server-side cleanup before deletion
+- `fileComplete` event per completed file, carrying server-side file ID
+
+**Usage:**
+```vue
+<script setup lang="ts">
+import type { AsyncUploadCtx, AsyncUploadInst } from '@/components/ui/async-upload/types'
+import { mockInitUpload, mockMergeChunks, mockUploadChunk } from '@/api/asyncUploadApi'
+
+const uploadRef = ref<AsyncUploadInst>()
+
+function handleFileComplete(ctx?: AsyncUploadCtx): void {
+  console.log('Upload complete, fileId:', ctx?.fileId)
+}
+</script>
+
+<template>
+  <AsyncUpload
+    ref="uploadRef"
+    ins-id="demo"
+    :init-fn="mockInitUpload"
+    :upload-chunk-fn="mockUploadChunk"
+    :merge-chunks-fn="mockMergeChunks"
+    @file-complete="handleFileComplete"
+  />
+</template>
+```
+
 ### RippleButton
 
 A button component with ripple effect on click. Extends Naive UI's NButton with water ripple animation.
@@ -568,6 +608,7 @@ src/
 │   ├── icons/          # Icon components
 │   ├── layouts/        # Layout components
 │   └── ui/             # UI components
+│       ├── async-upload/
 │       ├── component-demo/
 │       ├── conversations/
 │       ├── dock/
@@ -602,6 +643,7 @@ src/
 │   ├── index.ts
 │   └── routes.ts       # Route definitions
 ├── stores/             # Pinia stores
+│   ├── asyncUpload.ts
 │   ├── global.ts
 │   ├── index.ts
 │   ├── locale.ts
