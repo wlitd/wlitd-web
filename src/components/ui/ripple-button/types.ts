@@ -1,10 +1,9 @@
-import type { ButtonProps } from 'naive-ui'
-import type { Size } from 'naive-ui/es/button/src/interface'
+import type { ButtonProps, ButtonSize } from 'naive-ui'
 
 export interface RippleButtonProps extends /* @vue-ignore */ ButtonProps {
   round?: boolean
   circle?: boolean
-  size?: Size
+  size?: ButtonSize
   disabled?: boolean
   block?: boolean
 }
