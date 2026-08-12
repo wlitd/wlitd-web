@@ -41,7 +41,7 @@ async function copyCode(): Promise<void> {
         {{ showCode ? t('hideCode') : t('showCode') }}
       </RippleButton>
       <div v-show="showCode">
-        <NCode :code="code" language="js" word-wrap />
+        <NCode :code="code" language="ts" word-wrap />
       </div>
     </NFlex>
   </NCard>
