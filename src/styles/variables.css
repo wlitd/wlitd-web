@@ -14,6 +14,10 @@
       rgba(109, 186, 130, 0.1)
     ),
     white;
+  --wlitd-light-info-color: rgba(58, 137, 197, 0.05);
+  --wlitd-light-success-color: rgba(42, 148, 125, 0.05);
+  --wlitd-light-warning-color: rgba(240, 138, 0, 0.05);
+  --wlitd-light-error-color: rgba(208, 58, 82, 0.05);
 }
 
 .dark {
