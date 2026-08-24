@@ -1,5 +1,4 @@
-import type { GlobalThemeOverrides } from 'naive-ui'
-import type { BuiltInGlobalTheme } from 'naive-ui/es/themes/interface'
+import type { GlobalTheme, GlobalThemeOverrides } from 'naive-ui'
 import { TinyColor } from '@ctrl/tinycolor'
 import { darkTheme, lightTheme } from 'naive-ui'
 
@@ -59,7 +58,7 @@ export const useThemeStore = defineStore('theme', () => {
   /** 是否为暗黑模式 */
   const isDark = useDark()
   /** Naive UI 主题对象 */
-  const nTheme = computed<BuiltInGlobalTheme>(() => isDark.value ? darkTheme : lightTheme)
+  const nTheme = computed<GlobalTheme>(() => isDark.value ? darkTheme : lightTheme)
 
   /** 主题主色调 */
   const primaryColor = ref<string>(PRESET_COLORS[0])
