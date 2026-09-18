@@ -14,20 +14,20 @@ catalogs:
     vue-echarts: ^8.3.0
 
   css:
-    unocss: ^66.10.2
+    unocss: ^66.10.5
 
   frontend:
     '@vue/devtools-api': ^8.2.1
     pinia: ^4.0.3
     vue: ^3.5.42
-    vue-i18n: ^11.4.10
+    vue-i18n: ^11.4.12
     vue-router: ^5.3.1
 
   icons:
     '@iconify-json/flag': ^1.2.12
     '@iconify-json/icon-park-outline': ^1.2.4
     '@iconify-json/line-md': ^1.2.16
-    '@iconify-json/lucide': ^1.2.132
+    '@iconify-json/lucide': ^1.2.133
     '@iconify-json/mdi': ^1.2.3
     '@iconify-json/streamline-ultimate': ^1.2.2
     '@iconify-json/vscode-icons': ^1.2.77
@@ -38,14 +38,14 @@ catalogs:
 
   plugins:
     '@intlify/unplugin-vue-i18n': ^11.2.5
-    '@vitejs/plugin-vue': ^6.0.8
+    '@vitejs/plugin-vue': ^6.0.9
     '@vitejs/plugin-vue-jsx': ^5.1.6
     pinia-plugin-persistedstate: ^4.7.1
     unplugin-auto-import: ^21.1.0
     unplugin-vue-components: ^32.1.0
 
   types:
-    '@types/node': ^26.5.1
+    '@types/node': ^26.6.1
     '@types/spark-md5': ^3.0.5
     '@vue/tsconfig': ^0.9.1
     typescript: 6.0.3
@@ -56,7 +56,7 @@ catalogs:
 
   utils:
     '@ctrl/tinycolor': ^4.2.1
-    '@vueuse/core': ^14.4.0
+    '@vueuse/core': ^15.0.0
     spark-md5: ^3.0.2
 
 allowBuilds:
