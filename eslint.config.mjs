@@ -14,7 +14,8 @@ export default antfu(
       'vue/singleline-html-element-content-newline': 'off',
       'ts/no-unsafe-function-type': 'off',
       'node/prefer-global/process': 'off',
-      'no-new': 'off'
+      'no-new': 'off',
+      'antfu/reasonable-newline': 'off'
     },
 
     pnpm: true
