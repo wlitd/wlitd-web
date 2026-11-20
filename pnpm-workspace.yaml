@@ -1,48 +1,57 @@
-shellEmulator: true
+minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
-
 trustPolicyExclude:
   - semver
 
+shellEmulator: true
+
+allowBuilds:
+  esbuild: true
+
 catalogs:
   build:
-    vite: ^8.3.5
+    vite: ^8.3.8
 
   charts:
     echarts: ^6.1.0
     vue-echarts: ^8.3.2
 
   css:
-    unocss: ^66.12.0
+    unocss: ^66.13.0
 
   frontend:
     '@vue/devtools-api': ^8.2.1
     pinia: ^4.1.0
-    vue: ^3.5.44
-    vue-i18n: ^11.4.16
-    vue-router: ^5.4.0
+    vue: ^3.5.45
+    vue-i18n: ^11.4.22
+    vue-router: ^5.5.1
 
   icons:
     '@iconify-json/flag': ^1.2.15
     '@iconify-json/icon-park-outline': ^1.2.4
     '@iconify-json/line-md': ^1.2.16
-    '@iconify-json/lucide': ^1.2.150
+    '@iconify-json/lucide': ^1.2.156
     '@iconify-json/mdi': ^1.2.3
     '@iconify-json/streamline-ultimate': ^1.2.2
-    '@iconify-json/vscode-icons': ^1.2.95
+    '@iconify-json/vscode-icons': ^1.2.99
 
   lint:
     '@antfu/eslint-config': ^10.0.0
-    eslint: ^10.14.0
+    eslint: ^10.15.0
 
   plugins:
     '@intlify/unplugin-vue-i18n': ^11.2.8
-    '@vitejs/plugin-vue': ^6.0.10
+    '@vitejs/plugin-vue': ^6.0.11
     '@vitejs/plugin-vue-jsx': ^5.1.6
     pinia-plugin-persistedstate: ^4.7.1
     unplugin-auto-import: ^21.1.0
     unplugin-vue-components: ^32.1.0
+
+  test:
+    '@vitest/browser-playwright': ^5.1.1
+    vitest: ^5.1.1
+    vitest-browser-vue: ^3.1.0
 
   types:
     '@types/node': ^26.6.6
@@ -55,9 +64,6 @@ catalogs:
     naive-ui: ^2.45.3
 
   utils:
-    '@ctrl/tinycolor': ^4.2.2
+    '@ctrl/tinycolor': ^4.3.1
     '@vueuse/core': ^15.0.0
     spark-md5: ^3.0.2
-
-allowBuilds:
-  esbuild: true

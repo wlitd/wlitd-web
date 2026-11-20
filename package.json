@@ -3,11 +3,13 @@
   "type": "module",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.21.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run --browser.headless",
+    "test:ui": "vitest"
   },
   "dependencies": {
     "@ctrl/tinycolor": "catalog:utils",
@@ -36,6 +38,7 @@
     "@types/spark-md5": "catalog:types",
     "@vitejs/plugin-vue": "catalog:plugins",
     "@vitejs/plugin-vue-jsx": "catalog:plugins",
+    "@vitest/browser-playwright": "catalog:test",
     "@vue/devtools-api": "catalog:frontend",
     "@vue/tsconfig": "catalog:types",
     "eslint": "catalog:lint",
@@ -44,6 +47,8 @@
     "unocss": "catalog:css",
     "unplugin-auto-import": "catalog:plugins",
     "unplugin-vue-components": "catalog:plugins",
-    "vite": "catalog:build"
+    "vite": "catalog:build",
+    "vitest": "catalog:test",
+    "vitest-browser-vue": "catalog:test"
   }
 }
