@@ -16,7 +16,7 @@ const SIZE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB']
  * @param bytes 文件大小
  */
 export function formatFileSize(bytes: number): string {
-  if (!bytes)
+  if (Number.isNaN(bytes) || bytes <= 0)
     return '0 B'
   const i = Math.floor(Math.log(bytes) / Math.log(1024))
   const value = bytes / 1024 ** i
