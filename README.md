@@ -460,6 +460,47 @@ const selectValue = ref<string>('')
 </template>
 ```
 
+### ExpandSelect
+
+A select component that supports dynamic option expansion. Extends FloatSelect with a built-in input and add button in the dropdown action area.
+
+**Features:**
+- Inherits all properties and behaviors from FloatSelect
+- Built-in input and add button in the dropdown action area
+- Add a new option by clicking the "Add Option" button or pressing Enter
+- Emits the `addOpt` event with the entered text so the options list can be extended dynamically
+- Ignores empty input and clears the input after a successful add
+- Floating label animation
+- Form integration (inherits size, disabled, and validation status)
+
+**Usage:**
+```vue
+<script setup lang="ts">
+import type { SelectOption } from 'naive-ui'
+import { reactive, ref } from 'vue'
+
+const opts: SelectOption[] = reactive([
+  {
+    label: 'Drive My Car',
+    value: 'song1'
+  },
+  {
+    label: 'Norwegian Wood',
+    value: 'song2'
+  }
+])
+const selectValue = ref<string>('')
+
+function addOpt(opt: string): void {
+  opts.push({ label: opt, value: opt })
+}
+</script>
+
+<template>
+  <ExpandSelect v-model:value="selectValue" placeholder="Please Select" :options="opts" @add-opt="addOpt" />
+</template>
+```
+
 ### Fieldset
 
 A fieldset component with optional collapsible functionality.
@@ -612,6 +653,7 @@ src/
 │       ├── component-demo/
 │       ├── conversations/
 │       ├── dock/
+│       ├── expand-select/
 │       ├── fieldset/
 │       ├── float-date-picker/
 │       ├── float-input/
