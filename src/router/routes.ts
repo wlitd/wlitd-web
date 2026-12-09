@@ -212,6 +212,18 @@ export const routes: RouteRecordRaw[] = [
                 }
               },
               {
+                name: 'ExpandSelect',
+                path: 'expandSelect',
+                component: () => import('@/pages/components/input/expandSelectDemo.vue'),
+                meta: {
+                  titleKey: 'expandSelect',
+                  i18n: {
+                    zh: '拓展选择器',
+                    en: 'Expand Select'
+                  }
+                }
+              },
+              {
                 name: 'AsyncUpload',
                 path: 'asyncUpload',
                 component: () => import('@/pages/components/input/asyncUploadDemo.vue'),
