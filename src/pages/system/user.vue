@@ -14,7 +14,7 @@ interface UserInfo {
   country: string
   email: string
   date: string | null
-  balance: string
+  balance: number
   activity: number
   status: 'online' | 'offline'
   countryIcon: string
@@ -32,7 +32,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:cn-4x3',
     email: 'zhoumingrui@example.com',
     date: '2023-04-01',
-    balance: '$82,429.00',
+    balance: 82429,
     activity: 80
   },
   {
@@ -43,7 +43,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:us-4x3',
     email: 'jimgreen@example.com',
     date: '2023-04-01',
-    balance: '$70,663.00',
+    balance: 70663,
     activity: 30
   },
   {
@@ -54,7 +54,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:cn-4x3',
     email: 'liwei@example.com',
     date: '2023-05-15',
-    balance: '$95,230.50',
+    balance: 95230.5,
     activity: 95
   },
   {
@@ -65,7 +65,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:us-4x3',
     email: 'sarahjohnson@example.com',
     date: '2023-03-20',
-    balance: '$63,845.00',
+    balance: 63845,
     activity: 45
   },
   {
@@ -76,7 +76,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:cn-4x3',
     email: 'wangfang@example.com',
     date: '2023-06-10',
-    balance: '$78,920.00',
+    balance: 78920,
     activity: 72
   },
   {
@@ -87,7 +87,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:us-4x3',
     email: 'michaelbrown@example.com',
     date: '2023-02-28',
-    balance: '$54,320.00',
+    balance: 54320,
     activity: 38
   },
   {
@@ -98,7 +98,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:cn-4x3',
     email: 'zhangjing@example.com',
     date: '2023-07-05',
-    balance: '$88,750.00',
+    balance: 88750,
     activity: 88
   },
   {
@@ -109,7 +109,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:us-4x3',
     email: 'emilydavis@example.com',
     date: '2023-01-18',
-    balance: '$67,890.00',
+    balance: 67890,
     activity: 52
   },
   {
@@ -120,7 +120,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:cn-4x3',
     email: 'liuqiang@example.com',
     date: '2023-08-22',
-    balance: '$91,200.00',
+    balance: 91200,
     activity: 90
   },
   {
@@ -131,7 +131,7 @@ const userData = ref<UserInfo[]>([
     countryIcon: 'i-flag:us-4x3',
     email: 'davidwilson@example.com',
     date: '2023-04-12',
-    balance: '$72,450.00',
+    balance: 72450,
     activity: 65
   }
 ])
@@ -165,6 +165,10 @@ function getActivityColor(activity: number): string {
     return '#f0a020'
   }
   return '#d03050'
+}
+
+function amountFormat(amount: number): string {
+  return amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 
 // 表格列配置
@@ -217,7 +221,10 @@ const columns = computed<DataTableColumns<UserInfo>>(() => ([
     title: t('header.balance'),
     key: 'balance',
     width: 120,
-    align: 'right'
+    align: 'right',
+    render(row) {
+      return <span>{amountFormat(row.balance)}</span>
+    }
   },
   {
     title: t('header.status'),
@@ -279,7 +286,7 @@ const userRules: FormRules = {
     { type: 'email', message: t('placeholder.emailInvalid'), trigger: 'blur' }
   ],
   date: [{ required: true, message: t('placeholder.date'), trigger: 'change' }],
-  balance: [{ required: true, message: t('placeholder.balance'), trigger: 'blur' }],
+  balance: [{ required: true, type: 'number', message: t('placeholder.balance'), trigger: 'blur' }],
   activity: [{ required: true, type: 'number', message: t('placeholder.activity'), trigger: 'blur' }]
 }
 
@@ -294,7 +301,7 @@ const userFormVal = ref<UserInfo>({
   country: 'China',
   email: '',
   date: null,
-  balance: '',
+  balance: 0,
   activity: 0,
   status: 'offline',
   countryIcon: 'i-flag:cn-4x3'
@@ -308,7 +315,7 @@ function resetUserForm(): void {
     country: 'China',
     email: '',
     date: null,
-    balance: '',
+    balance: 0,
     activity: 0,
     status: 'offline',
     countryIcon: 'i-flag:cn-4x3'
@@ -514,13 +521,13 @@ function handleRefresh(): void {
           </Segmented>
         </NFormItem>
         <NFormItem path="date">
-          <NDatePicker
-            v-model:formatted-value="userFormVal.date" value-format="yyyy-MM-dd" type="date"
-            style="width: 100%"
+          <FloatDatePicker
+            v-model:formatted-value="userFormVal.date" :placeholder="t('header.date')"
+            value-format="yyyy-MM-dd" type="date" style="width: 100%"
           />
         </NFormItem>
         <NFormItem path="balance">
-          <FloatInput v-model:value="userFormVal.balance" :placeholder="t('header.balance')" clearable />
+          <FloatInputNumber v-model:value="userFormVal.balance" :placeholder="t('header.balance')" clearable />
         </NFormItem>
         <NFormItem path="activity">
           <NSlider
