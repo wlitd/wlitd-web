@@ -1,9 +1,8 @@
-import type { DiscreteApi, GlobalThemeOverrides } from 'naive-ui'
+import type { DiscreteApi, GlobalTheme, GlobalThemeOverrides } from 'naive-ui'
 import type { DialogApiInjection } from 'naive-ui/es/dialog/src/DialogProvider'
 import type { LoadingBarInst } from 'naive-ui/es/loading-bar/src/LoadingBarProvider'
 import type { MessageApiInjection } from 'naive-ui/es/message/src/MessageProvider'
 import type { NotificationApiInjection } from 'naive-ui/es/notification/src/NotificationProvider'
-import type { BuiltInGlobalTheme } from 'naive-ui/es/themes/interface'
 import { createDiscreteApi } from 'naive-ui'
 
 let discrete: DiscreteApi<'message' | 'notification' | 'dialog' | 'loadingBar'> | null = null
@@ -23,7 +22,7 @@ export function setupDiscreteApi(): void {
   discrete = createDiscreteApi(
     ['message', 'notification', 'dialog', 'loadingBar'],
     {
-      configProviderProps: computed<{ theme: BuiltInGlobalTheme, themeOverrides: GlobalThemeOverrides }>(() => ({
+      configProviderProps: computed<{ theme: GlobalTheme, themeOverrides: GlobalThemeOverrides }>(() => ({
         theme: themeStore.nTheme,
         themeOverrides: themeStore.nThemeOverride
       }))
